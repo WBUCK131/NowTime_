@@ -1,0 +1,181 @@
+:root {
+    --oneui-bg: #f4f6f9;
+    --oneui-card: #ffffff;
+    --oneui-accent: #0367eb; /* 갤럭시 시그니처 블루 */
+    --oneui-text-main: #1d1d1f;
+    --oneui-text-sub: #6e6e73;
+    --nowbar-bg: rgba(30, 30, 32, 0.85); /* 반투명 다크 */
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--oneui-bg);
+    color: var(--oneui-text-main);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 갤럭시 Now Bar 상단 고정 및 컨테이너 */
+#now-bar-container {
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+#now-bar {
+    background: var(--nowbar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 26px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    
+    /* 기본 상태는 숨김 (One UI 애니메이션 효과) */
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 실시간 알림이 활성화되었을 때 */
+#now-bar.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+#now-bar-icon {
+    font-size: 1.1rem;
+}
+
+/* 메인 대시보드 카드 */
+.container {
+    background: var(--oneui-card);
+    width: 90%;
+    max-width: 440px;
+    margin: 30px auto;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+header h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.4rem;
+}
+
+.subtitle {
+    margin: 0 0 20px 0;
+    color: var(--oneui-text-sub);
+    font-size: 0.85rem;
+}
+
+/* 폼 레이아웃 */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.time-row {
+    display: flex;
+    gap: 12px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--oneui-text-sub);
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    background-color: #fafdff;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--oneui-accent);
+}
+
+/* One UI 스타일의 둥근 알약형 버튼 */
+#add-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--oneui-accent);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#add-btn:active {
+    transform: scale(0.98);
+    background-color: #0256c4;
+}
+
+/* 일정 리스트 스타일 */
+.list-section {
+    margin-top: 28px;
+    border-top: 1px solid #f2f2f7;
+    padding-top: 20px;
+}
+
+.list-section h3 {
+    font-size: 1.1rem;
+    margin: 0 0 14px 0;
+}
+
+.schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.schedule-item {
+    background: #f8f9fa;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.item-title {
+    font-weight: 600;
+    color: var(--oneui-text-main);
+}
+
+.item-time {
+    color: var(--oneui-text-sub);
+    font-size: 0.85rem;
+}
